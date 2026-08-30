@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>Bangladesh Army Mass Graveyards — Interactive WebGIS Portal</title>
+<meta name="description" content="An interactive WebGIS portal mapping 901 mass graveyard sites across Bangladesh's districts." />
+
+<!-- MapLibre GL JS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.12.0/maplibre-gl.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.12.0/maplibre-gl.min.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
+
+<!-- Turf.js (bounds / centroid helpers) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ LOADING OVERLAY ============ -->
+<div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite">
+  <div class="loading-box">
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <p class="loading-text">Loading graveyard records &amp; district boundaries…</p>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="header-badge" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 2 3 6v6c0 5 3.8 8.7 9 10 5.2-1.3 9-5 9-10V6l-9-4Z"/>
+        <path d="M9 12h6M12 9v6"/>
+      </svg>
+    </div>
+    <div class="header-titles">
+      <h1>Bangladesh Army Mass Graveyards</h1>
+      <p>Interactive WebGIS Research Portal &middot; District-wise Spatial Inventory</p>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <button id="aboutBtn" class="btn btn-ghost" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      About
+    </button>
+    <button id="printBtn" class="btn btn-ghost" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+      Export Map
+    </button>
+    <button id="themeToggle" class="btn btn-icon" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MAIN LAYOUT ============ -->
+<main class="app-layout">
+
+  <!-- ---------- SIDEBAR ---------- -->
+  <aside class="sidebar" id="sidebar">
+
+    <section class="stat-grid" aria-label="Summary statistics">
+      <div class="stat-card">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Total Graveyards</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statDistricts">0</span>
+        <span class="stat-label">Districts Covered</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statShown">0</span>
+        <span class="stat-label">Currently Shown</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statAvg">0</span>
+        <span class="stat-label">Avg. per District</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Graveyards per District</h2>
+        <span class="panel-sub" id="chartSub">All 64 districts</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="districtChart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel panel-grow">
+      <div class="panel-header">
+        <h2>District Directory</h2>
+        <button id="clearFilterBtn" class="link-btn" type="button">Reset</button>
+      </div>
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="districtSearch" type="search" placeholder="Search a district…" aria-label="Search districts" />
+      </div>
+      <ul class="district-list" id="districtList" role="listbox" aria-label="District list"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header"><h2>Export</h2></div>
+      <button id="downloadCsvBtn" class="btn btn-primary btn-full" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download filtered data (CSV)
+      </button>
+    </section>
+  </aside>
+
+  <!-- ---------- MAP ---------- -->
+  <section class="map-section">
+    <div id="map" role="application" aria-label="Map of mass graveyard sites in Bangladesh"></div>
+
+    <!-- Basemap switcher -->
+    <div class="map-control basemap-control" id="basemapControl">
+      <button data-style="light" class="basemap-btn active" type="button">Light</button>
+      <button data-style="dark" class="basemap-btn" type="button">Dark</button>
+      <button data-style="osm" class="basemap-btn" type="button">OSM</button>
+      <button data-style="satellite" class="basemap-btn" type="button">Satellite</button>
+    </div>
+
+    <!-- Active filter chip -->
+    <div class="map-control filter-chip hidden" id="filterChip">
+      <span id="filterChipText">District</span>
+      <button id="filterChipClear" type="button" aria-label="Clear district filter">&times;</button>
+    </div>
+
+    <!-- Legend -->
+    <div class="map-control legend-panel" id="legendPanel">
+      <div class="legend-header">
+        <span>Legend</span>
+        <button id="legendToggle" type="button" aria-label="Collapse legend">&minus;</button>
+      </div>
+      <div class="legend-body" id="legendBody">
+        <div class="legend-row"><span class="legend-swatch point-swatch"></span> Graveyard site</div>
+        <div class="legend-row"><span class="legend-swatch district-swatch"></span> Selected district boundary</div>
+      </div>
+    </div>
+
+    <!-- Zoom hint / attribution spacer handled by maplibre -->
+  </section>
+</main>
+
+<!-- ============ ABOUT MODAL ============ -->
+<div class="modal-backdrop hidden" id="aboutModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button class="modal-close" id="aboutClose" aria-label="Close">&times;</button>
+    <h2 id="aboutTitle">About This Portal</h2>
+    <p>This portal maps and visualises 901 documented mass graveyard sites associated with
+      the 1971 Bangladesh Liberation War, distributed across the country's districts. Each
+      point is geocoded from field and archival survey records and linked to its
+      administrative hierarchy (District &rarr; Thana/Upazila &rarr; Union/Pourashava &rarr;
+      Village/Para).</p>
+    <p>The portal supports spatial pattern analysis, district-wise comparison, and public
+      dissemination of the inventory. Use the district directory or click a district on the
+      map to filter the records shown, and export the current selection as a CSV file for
+      further analysis.</p>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <p>&copy; <span id="footerYear">2026</span> &middot; Bangladesh Army Mass Graveyards WebGIS Portal</p>
+  <p class="footer-sub">Data: District Graveyards (n = 901) &amp; Bangladesh Administrative Boundaries, Level 2</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
