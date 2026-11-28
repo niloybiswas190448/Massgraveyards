@@ -97,27 +97,35 @@
       style: buildStyle('light'),
       center: CONFIG.initialCenter,
       zoom: CONFIG.initialZoom,
-      attributionControl: true
+      attributionControl: true,
+      // keep the WebGL buffer so "Export Map" (window.print) doesn't print a blank map
+      canvasContextAttributes: { preserveDrawingBuffer: true }
     });
     state.map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'top-right');
     state.map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
 
+    // Register the 'load' listener immediately; if it were attached after the
+    // data fetch, a map that finished loading first would leave the spinner forever.
+    const mapReady = new Promise(resolve => {
+      if (state.map.loaded()) resolve(); else state.map.once('load', resolve);
+    });
+
     try {
       const [districts, graveyards] = await Promise.all([
         fetchJSON(CONFIG.districtsUrl),
-        fetchJSON(CONFIG.graveyardsUrl)
+        fetchJSON(CONFIG.graveyardsUrl),
+        mapReady
       ]);
       state.districtsData = districts;
       state.graveyardsData = graveyards;
       computeCounts();
 
-      state.map.on('load', () => {
-        addLayers();
-        buildDistrictList();
-        buildChart();
-        updateStats();
-        hideLoading();
-      });
+      wireMapEvents();
+      addLayers();
+      buildDistrictList();
+      buildChart();
+      updateStats();
+      hideLoading();
     } catch (err) {
       console.error(err);
       $('.loading-text').textContent =
@@ -171,9 +179,13 @@
   /* ------------------------------------------------------------------ */
   /* MAP LAYERS                                                          */
   /* ------------------------------------------------------------------ */
+  // Sources + layers. Called on first load and again after every basemap swap
+  // (setStyle wipes custom layers). Event handlers live in wireMapEvents(), which
+  // runs once — layer-bound handlers keep working when a layer with the same id is re-added.
   function addLayers() {
     const map = state.map;
     const f = CONFIG.fields;
+    const isDark = state.currentBasemap === 'dark' || state.currentBasemap === 'satellite';
 
     // ---- District polygons ----
     if (!map.getSource('districts')) {
@@ -184,19 +196,12 @@
       });
       map.addLayer({
         id: 'districts-outline', type: 'line', source: 'districts',
-        paint: { 'line-color': '#7C8798', 'line-width': 0.6, 'line-opacity': 0.5 }
+        paint: { 'line-color': isDark ? '#C7D0DE' : '#5B6678', 'line-width': 0.8, 'line-opacity': isDark ? 0.55 : 0.6 }
       });
       map.addLayer({
         id: 'districts-selected-outline', type: 'line', source: 'districts',
         paint: { 'line-color': '#C9932E', 'line-width': 3 },
-        filter: ['==', ['get', f.distName], '__none__']
-      });
-
-      map.on('mousemove', 'districts-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
-      map.on('mouseleave', 'districts-fill', () => { map.getCanvas().style.cursor = ''; });
-      map.on('click', 'districts-fill', (e) => {
-        const name = e.features[0].properties[f.distName];
-        setDistrictFilter(name);
+        filter: ['==', ['get', f.distName], state.activeDistrict || '__none__']
       });
     }
 
@@ -217,39 +222,54 @@
           'circle-stroke-color': '#ffffff'
         }
       });
-
-      // point hover
-      let hoveredId = null;
-      map.on('mousemove', 'graveyard-points', (e) => {
-        map.getCanvas().style.cursor = 'pointer';
-        if (e.features.length === 0) return;
-        if (hoveredId !== null) map.setFeatureState({ source: 'graveyards', id: hoveredId }, { hover: false });
-        hoveredId = e.features[0].id;
-        map.setFeatureState({ source: 'graveyards', id: hoveredId }, { hover: true });
-      });
-      map.on('mouseleave', 'graveyard-points', () => {
-        map.getCanvas().style.cursor = '';
-        if (hoveredId !== null) map.setFeatureState({ source: 'graveyards', id: hoveredId }, { hover: false });
-        hoveredId = null;
-      });
-
-      // popup on point click
-      map.on('click', 'graveyard-points', (e) => {
-        const p = e.features[0].properties;
-        const html = `
-          <div class="gp-popup-head">${escapeHtml(p[f.district] || 'Graveyard site')}</div>
-          <div class="gp-popup-body">
-            <div class="gp-popup-row"><span class="k">Thana / Upazila</span><span class="v">${escapeHtml(p[f.thana] || '—')}</span></div>
-            <div class="gp-popup-row"><span class="k">Union / Pourashava</span><span class="v">${escapeHtml(p[f.union] || '—')}</span></div>
-            <div class="gp-popup-row"><span class="k">Village / Para</span><span class="v">${escapeHtml(p[f.village] || '—')}</span></div>
-            <div class="gp-popup-row"><span class="k">Map Sheet</span><span class="v">${escapeHtml(p[f.mapSheet] || '—')}</span></div>
-          </div>`;
-        new maplibregl.Popup({ closeButton: true, maxWidth: '260px' })
-          .setLngLat(e.features[0].geometry.coordinates)
-          .setHTML(html)
-          .addTo(map);
-      });
     }
+  }
+
+  function wireMapEvents() {
+    const map = state.map;
+    const f = CONFIG.fields;
+    let hoveredId = null;
+
+    const pointsAt = (pt) => map.getLayer('graveyard-points')
+      ? map.queryRenderedFeatures(pt, { layers: ['graveyard-points'] }) : [];
+
+    map.on('mousemove', 'districts-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', 'districts-fill', () => { map.getCanvas().style.cursor = ''; });
+    map.on('click', 'districts-fill', (e) => {
+      if (pointsAt(e.point).length) return; // a point click opens its popup instead
+      setDistrictFilter(e.features[0].properties[f.distName]);
+    });
+
+    map.on('mousemove', 'graveyard-points', (e) => {
+      map.getCanvas().style.cursor = 'pointer';
+      if (e.features.length === 0) return;
+      if (hoveredId !== null) map.setFeatureState({ source: 'graveyards', id: hoveredId }, { hover: false });
+      hoveredId = e.features[0].id;
+      map.setFeatureState({ source: 'graveyards', id: hoveredId }, { hover: true });
+    });
+    map.on('mouseleave', 'graveyard-points', () => {
+      map.getCanvas().style.cursor = '';
+      if (hoveredId !== null && map.getSource('graveyards')) {
+        map.setFeatureState({ source: 'graveyards', id: hoveredId }, { hover: false });
+      }
+      hoveredId = null;
+    });
+
+    map.on('click', 'graveyard-points', (e) => {
+      const p = e.features[0].properties;
+      const html = `
+        <div class="gp-popup-head">${escapeHtml(p[f.district] || 'Graveyard site')}</div>
+        <div class="gp-popup-body">
+          <div class="gp-popup-row"><span class="k">Thana / Upazila</span><span class="v">${escapeHtml(p[f.thana] || '—')}</span></div>
+          <div class="gp-popup-row"><span class="k">Union / Pourashava</span><span class="v">${escapeHtml(p[f.union] || '—')}</span></div>
+          <div class="gp-popup-row"><span class="k">Village / Para</span><span class="v">${escapeHtml(p[f.village] || '—')}</span></div>
+          <div class="gp-popup-row"><span class="k">Map Sheet</span><span class="v">${escapeHtml(p[f.mapSheet] || '—')}</span></div>
+        </div>`;
+      new maplibregl.Popup({ closeButton: true, maxWidth: '260px' })
+        .setLngLat(e.features[0].geometry.coordinates)
+        .setHTML(html)
+        .addTo(map);
+    });
   }
 
   function escapeHtml(str) {
@@ -401,7 +421,7 @@
         },
         scales: {
           x: { beginAtZero: true, grid: { color: isDark ? '#243350' : '#E4E8EE' }, ticks: { precision: 0 } },
-          y: { grid: { display: false } }
+          y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } }
         }
       }
     });
@@ -455,12 +475,12 @@
         $$('.basemap-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         state.currentBasemap = key;
-        state.map.setStyle(buildStyle(key));
-        state.map.once('styledata', () => {
-          // re-add data layers after basemap swap (new style clears custom layers)
-          addLayers();
-          restoreFilterVisualState();
+        // 'style.load' fires once the new style is fully parsed; 'styledata' can fire
+        // earlier, when adding sources still throws "Style is not done loading".
+        state.map.once('style.load', () => {
+          if (state.graveyardsData) addLayers(); // re-add data layers (new style clears them)
         });
+        state.map.setStyle(buildStyle(key), { diff: false });
       });
     });
 
@@ -489,13 +509,6 @@
 
     // Theme toggle
     $('#themeToggle').addEventListener('click', toggleTheme);
-  }
-
-  function restoreFilterVisualState() {
-    const f = CONFIG.fields;
-    if (state.activeDistrict) {
-      state.map.setFilter('districts-selected-outline', ['==', ['get', f.distName], state.activeDistrict]);
-    }
   }
 
   function toggleTheme() {
