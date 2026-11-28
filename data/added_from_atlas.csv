@@ -1,0 +1,87 @@
+District,Thana_Upaz,Union_Pour,Village_Pa,Map_Sheet,grid_x,grid_y,atlas_pdf_page,lon,lat,method,inside_district
+Bandarban,District Sadar,Bandarban,Bandarban,84 B/4,498,413,22,92.213308,22.193462,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Bandarban,Rowangchhari,Nowa Patang,Kanaijupara,84 B/7,543,585,22,92.341,22.2345,digitized from atlas district map (grid ref in table falls outside district),True
+Noakhali,Chatkhil,Khilpara,Khilpara,79 I/16,079,590,30,90.9709,23.0106,OpenStreetMap village location (grid ref in table falls outside district),True
+Lakshmipur,Kamalnagar,Hajirhat,Char Jangalia,79 I/13,981,080,32,90.9042,22.7237,OpenStreetMap location (sheet printed 79 I/13; grid ref falls outside district),True
+Sylhet,Companiganj,Uttar Ranikhai,Fedargaon,78 O/16,989,825,42,91.804108,25.017574,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Moulvibazar,Kamalganj,Munshi Bazar,Munshi Bazar,78P/15,125,097,45,91.91776,24.414437,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,Bhanga,Tuzarpur,Jandi,79 E/15,993,877,67,89.993735,23.419456,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,Boalmari,Boalmari,Boalmari,79 E/11,642,846,67,89.679659,23.393491,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,Boalmari,Ghoshpur,Gohailbari,79 E/11,641,847,67,89.678762,23.394315,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,Boalmari,Parameshwardi,Parameshwardi,79 E/11,707,812,67,89.737882,23.365531,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,Boalmari,Parameshwardi,Joypasha,79 E/11,714,801,67,89.744163,23.356458,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,District Sadar,Majchar,Bagchar,79 E/14,717,110,67,89.746311,23.611673,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,District Sadar,Majchar,Sriongon,79 E/14,805,093,67,89.825217,23.597751,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,District Sadar,Ishan Gopalpur,Ishanpur,79 E/14,754,139,67,89.779434,23.635682,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,District Sadar,Pourashava,Faridpur Stadium,79 E/14,828,101,67,89.845824,23.604382,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,District Sadar,Kanaipur,Kanaipur,79 E/14,747,032,67,89.773325,23.547293,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,District Sadar,Kanaipur,Kanaipur,79 E/14,735,026,67,89.762583,23.54232,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,Madhukhali,Dumain,Dumain,79 E/10,596,034,67,89.638032,23.548664,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,Madhukhali,Kamarkhali,Maslandapur,79 E/10,594,035,67,89.636237,23.549485,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Faridpur,Nagarkanda,Kodalia Shahidnagar,Kodalia Sahidnagar,79 E/10,884,863,67,89.89619,23.407855,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Tangail,Basail,Basail,Sonjani,78L/3,059,677,73,90.053096,24.080285,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Bhaluka,Mallikbari,Dhamsur,78L/7,427,079,79,90.385336,24.411926,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Bhaluka,Mallikbari,Mallikbari,78L/7,365,052,79,90.329324,24.389756,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Bhaluka,Mallikbari,Maljhati,78L/6,375,414,79,90.339194,24.688866,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Bhaluka,Meduary,Bandia,78L/7,425,115,79,90.383626,24.441678,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Bhaluka,Habirbari,Paragaon,78L/7,395,965,79,90.356178,24.317805,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,District Sadar,Akua,Akua Dakshin Para,78L/6,405,415,79,90.366332,24.689626,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,District Sadar,Akua,Akua Dakshin Para,78L/6,435,475,79,90.393631,24.739136,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,District Sadar,Akua,Sener Char,78L/5,285,585,79,90.258093,24.830347,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,District Sadar,Kushtia,Begunbari,78L/5,337,557,79,90.305125,24.807116,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,District Sadar,Khagdahar,Nitchkalpa,78L/5,409,517,79,90.370212,24.773907,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gauripur,Mailakanda,Kaorait,78L/10,575,415,79,90.5201,24.689149,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Datter Bazar,Pachuli,78L/11,635,895,79,90.572311,24.259263,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Datter Bazar,Mathal,78L/11,655,975,79,90.590662,24.32529,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Gaffargaon,Gaffargaon,78L/11,605,125,79,90.546139,24.449412,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Langair,Kaja,78L/11,625,009,79,90.563742,24.353492,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Mashakhali,Mashakhali,78L/11,575,065,79,90.518843,24.399935,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Nigair,Kurchair,78L/11,655,895,79,90.590336,24.259189,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Panchbhag,Lamkain,78L/11,695,045,79,90.627035,24.382975,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Paithal,Chota Barai,78L/11,575,975,79,90.518521,24.32557,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Paithal,Naomahal,78L/11,555,994,79,90.500551,24.341334,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Tangaba,Baraihati,78L/11,685,935,79,90.617545,24.292125,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Tangaba,Dubashia,78L/11,695,955,79,90.626646,24.30861,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Tangaba,Tangaba,78L/11,705,935,79,90.635575,24.292045,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Gaffargaon,Usthi,Nayabari,78L/11,679,015,79,90.612473,24.358249,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Haluaghat,Haluaghat,Manikura,78K/4,375,935,79,90.340422,25.119423,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Iswarganj,Jatia,Rokanpur,78L/10,654,409,79,90.591532,24.683914,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Iswarganj,Uchakhila,Haripur,78L/10,654,408,79,90.591528,24.683087,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Muktagacha,Muktagacha,Raithaura,78L/5,239,502,79,90.216312,24.761826,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Nandail,Nandial,Rasulpur,78L/10,743,247,79,90.671277,24.549691,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Nandail,Nandial,Bhati,78L/10,716,274,79,90.647004,24.572114,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Nandail,Sherpur,Marakona,78L/10,734,250,79,90.663159,24.552208,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Fulbaria,Radhakanai,Dordaria,78L/6,375,315,79,90.338962,24.607057,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Fulbaria,Rangamatia,Akta,78L/2,235,265,79,90.212343,24.565984,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Fulbaria,Bhabanipur,Bhabanipur,78L/6,305,335,79,90.275727,24.62372,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Fulbaria,Bhabanipur,Barabila,78L/6,315,215,79,90.284532,24.524542,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Trishal,Trishal,Pachpara,78L/6,433,254,79,90.391223,24.556516,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Trishal,Mokshapur,Sankibhanga,78L/7,375,175,79,90.338634,24.49137,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Mymensingh,Trishal,Amirabari,Amirabari,78L/7,445,165,79,90.401818,24.482943,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Biral,Biral,Biral,78C/10,405,561,82,88.545807,25.629854,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Biral,Bijora,Haragobindapur,78C/10,363,488,82,88.508277,25.569135,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Biral,Biral,Morsid Hat,78C/10,393,763,82,88.5328,25.796678,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Birampur,Jotbani,Ketra Hat,78C/15,870,287,82,88.971701,25.407063,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Chirirbandar,Tentulia,Bhushir Bandar,78C/13,679,734,82,88.794147,25.775129,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Chirirbandar,Punatti,Amtali,78C/14,654,454,82,88.773726,25.543538,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Chirirbandar,Punatti,Amtali,78C/15,654,453,82,88.773734,25.542711,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,District Sadar,Pourashava,Nayanpur,78C/10,520,605,82,88.650233,25.667236,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,District Sadar,Pourashava,Aouliapur,78C/10,517,562,82,88.647902,25.631675,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,District Sadar,Sundarban,Darbarpur,78C/09,548,713,82,88.674768,25.756726,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,District Sadar,Shankarpur,Maheshpur,78C/14,639,459,82,88.760018,25.547553,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,District Sadar,Shankarpur,Krishnapur,78C/14,641,446,82,88.761952,25.536825,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Fulbari,Eluary,Panikata,78C/15,716,415,82,88.830526,25.511777,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Fulbari,Eluary,Chowkipara,78C/15,766,337,82,88.876674,25.447678,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Fulbari,Eluary,Chowkipara,78C/15,762,338,82,88.873025,25.448476,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Dinajpur,Fulbari,Khayerbari,Radhikapur,78C/15,808,318,82,88.915049,25.432269,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Bhurungamari,Joymanirhat,Choto Khatamari,78F/12,635,112,92,89.665925,26.092175,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Chilmari,Thanahat,Putimari,78G/10,644,465,92,89.675632,25.557482,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,District Sadar,Pourashava,Pourashava,78G/9,626,779,92,89.658484,25.816952,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,District Sadar,Belgachha,Purbakalayn,78G/9,622,776,92,89.654839,25.814464,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Fulbari,Fulbari,Chandrakhana,78G/9,525,929,92,89.565802,25.940671,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Nageswari,Bhitarband,Chandipur,78G/9,671,881,92,89.699361,25.901341,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Nageswari,Bhitarband,Hajipur,78G/9,666,871,92,89.694814,25.893067,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Ulipur,Durgapur,Panchpir,78G/10,595,682,92,89.630427,25.736716,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Ulipur,Dharanibari,Madhupur,78G/10,623,659,92,89.656033,25.717771,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Ulipur,Dharanibari,Madhupur,78G/10,635,538,92,89.667263,25.617795,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
+Kurigram,Ulipur,Dharanibari,Madhupur,78G/10,524,615,92,89.565841,25.681163,"atlas grid reference (India Zone IIb, Kalianpur 1880, EPSG:24382)",True
